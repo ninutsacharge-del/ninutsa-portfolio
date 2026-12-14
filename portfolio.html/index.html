@@ -1,0 +1,1865 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ნინუცა ჩარგეიშვილი | Ninutsa Chargeishvili</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Noto+Sans+Georgian:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      /* Base Palette */
+      --bistre: #3D211A;
+      --coffee: #6F4D38;
+      --chamoisee: #A07856;
+      --khaki: #CBB799;
+      --beige: #F5F5DC;
+      --warm-gray: #817B73;
+
+      /* Rich Shades & Tones from Base Palette */
+      --bistre-deep: #24120E;
+      --bistre-soft: #523027;
+      --coffee-dark: #4E3425;
+      --coffee-light: #886148;
+      --chamoisee-light: #B99270;
+      --chamoisee-pale: #DFCBB2;
+      --khaki-light: #DDD0BA;
+      --khaki-deep: #B59E7C;
+      --beige-pure: #FCFCEB;
+      --beige-warm: #EDE6D1;
+      --gray-light: #A59F97;
+      --gray-dark: #5E5953;
+
+      --scroll-p: 0;
+      --mouse-x: 50%;
+      --mouse-y: 30%;
+
+      --font-serif: "Cormorant Garamond", "Noto Sans Georgian", Georgia, serif;
+      --font-sans: "Noto Sans Georgian", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --radius-sm: 12px;
+      --radius-md: 22px;
+      --radius-lg: 34px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--bistre);
+      background-color: var(--beige);
+      line-height: 1.65;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Scroll Progress Indicator */
+    .scroll-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      z-index: 120;
+      background: rgba(111, 77, 56, 0.14);
+    }
+
+    .scroll-fill {
+      height: 100%;
+      width: calc(var(--scroll-p) * 100%);
+      background: linear-gradient(90deg, var(--chamoisee-light), var(--coffee), var(--bistre-deep));
+      transition: width 0.08s linear;
+    }
+
+    /* Continuous Unbroken Multi-Shade Gradient */
+    .continuous-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background:
+        radial-gradient(
+          circle at var(--mouse-x) var(--mouse-y),
+          rgba(252, 252, 235, 0.55) 0%,
+          rgba(252, 252, 235, 0) 36%
+        ),
+        radial-gradient(
+          circle at calc(15% + var(--scroll-p) * 60%) calc(18% + var(--scroll-p) * 28%),
+          rgba(223, 203, 178, 0.72) 0%,
+          rgba(203, 183, 153, 0) 52%
+        ),
+        radial-gradient(
+          circle at calc(85% - var(--scroll-p) * 55%) calc(38% + var(--scroll-p) * 42%),
+          rgba(185, 146, 112, 0.34) 0%,
+          rgba(160, 120, 86, 0) 56%
+        ),
+        radial-gradient(
+          circle at calc(45% + var(--scroll-p) * 20%) calc(85% - var(--scroll-p) * 25%),
+          rgba(111, 77, 56, 0.18) 0%,
+          rgba(111, 77, 56, 0) 55%
+        ),
+        linear-gradient(
+          180deg,
+          var(--beige-pure) 0%,
+          var(--beige) 22%,
+          var(--beige-warm) 48%,
+          var(--khaki-light) 74%,
+          var(--khaki) 100%
+        );
+    }
+
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.045;
+      background-image: radial-gradient(var(--bistre-deep) 0.7px, transparent 0.7px);
+      background-size: 18px 18px;
+    }
+
+    /* Top-Right Language Switcher */
+    .topbar {
+      position: fixed;
+      top: 22px;
+      right: 28px;
+      z-index: 100;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(252, 252, 235, 0.86);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(111, 77, 56, 0.34);
+      box-shadow: 0 12px 30px rgba(36, 18, 14, 0.12);
+    }
+
+    .lang-btn {
+      background: none;
+      border: none;
+      font-family: "Plus Jakarta Sans", var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--gray-dark);
+      cursor: pointer;
+      padding: 5px 11px;
+      border-radius: 999px;
+      transition: all 0.25s ease;
+    }
+
+    .lang-btn:hover {
+      color: var(--bistre);
+      background: rgba(203, 183, 153, 0.35);
+    }
+
+    .lang-btn.active {
+      background: linear-gradient(135deg, var(--bistre-soft), var(--bistre-deep));
+      color: var(--beige-pure);
+      box-shadow: 0 4px 12px rgba(36, 18, 14, 0.25);
+    }
+
+    .lang-divider {
+      color: var(--chamoisee);
+      font-size: 0.75rem;
+    }
+
+    /* Page Container */
+    .page-flow {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    .eyebrow {
+      font-family: "Plus Jakarta Sans", var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--coffee-light);
+      margin-bottom: 14px;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      line-height: 1.14;
+      color: var(--bistre);
+    }
+
+    h2 {
+      font-size: clamp(2.15rem, 4.1vw, 3.35rem);
+    }
+
+    h3 {
+      font-size: clamp(1.42rem, 2.2vw, 1.88rem);
+      margin-bottom: 16px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 18px;
+      padding-top: 96px;
+      margin-bottom: 26px;
+      border-top: 1px solid rgba(111, 77, 56, 0.25);
+    }
+
+    .section-index {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.5rem;
+      color: var(--chamoisee);
+    }
+
+    .section-intro {
+      max-width: 70ch;
+      color: var(--coffee-dark);
+      font-size: 1.04rem;
+      margin-bottom: 38px;
+    }
+
+    /* Scroll Reveal Utility */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 92vh;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      align-items: center;
+      gap: 52px;
+      padding-top: 84px;
+      padding-bottom: 48px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.85rem, 5.8vw, 5.1rem);
+      letter-spacing: -0.015em;
+      margin-bottom: 22px;
+      background: linear-gradient(125deg, var(--bistre-deep) 10%, var(--bistre) 55%, var(--coffee) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 1.12rem;
+      color: var(--coffee-dark);
+      max-width: 56ch;
+      margin-bottom: 28px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .meta-chip {
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: linear-gradient(145deg, rgba(252, 252, 235, 0.85), rgba(223, 203, 178, 0.55));
+      border: 1px solid rgba(111, 77, 56, 0.28);
+      color: var(--bistre-soft);
+      font-size: 0.86rem;
+      font-weight: 500;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .meta-chip:hover {
+      transform: translateY(-2px);
+      border-color: var(--coffee);
+    }
+
+    /* INTERACTIVE THEMED PHOTO FRAMES */
+    .editorial-frame {
+      --rx: 0deg;
+      --ry: 0deg;
+      --gx: 50%;
+      --gy: 50%;
+      position: relative;
+      background: linear-gradient(160deg, var(--beige-pure) 0%, var(--beige-warm) 100%);
+      padding: 15px 15px 20px;
+      border: 1px solid rgba(111, 77, 56, 0.3);
+      box-shadow: 0 24px 52px rgba(36, 18, 14, 0.14);
+      transform-style: preserve-3d;
+      transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+      transition: transform 0.25s ease-out, box-shadow 0.35s ease;
+      max-width: 440px;
+      width: 100%;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    /* Subtle light sheen across photo frame */
+    .editorial-frame::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+      background: radial-gradient(
+        circle at var(--gx) var(--gy),
+        rgba(252, 252, 235, 0.36) 0%,
+        rgba(252, 252, 235, 0) 55%
+      );
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .editorial-frame:hover::before {
+      opacity: 1;
+    }
+
+    .editorial-frame:hover {
+      box-shadow: 0 32px 64px rgba(36, 18, 14, 0.2);
+    }
+
+    .frame-inner {
+      overflow: hidden;
+      position: relative;
+      width: 100%;
+    }
+
+    .frame-inner img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .editorial-frame:hover .frame-inner img {
+      transform: scale(1.03);
+    }
+
+    .frame-inner.img-missing::after {
+      content: "ფოტო ვერ მოიძებნა";
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+      color: var(--beige-pure);
+      background: rgba(36, 18, 14, 0.75);
+    }
+
+    .frame-arch {
+      border-radius: 220px 220px 24px 24px;
+      background: linear-gradient(165deg, var(--beige-pure), var(--khaki-light));
+    }
+
+    .frame-arch .frame-inner {
+      aspect-ratio: 4 / 5;
+      border-radius: 204px 204px 14px 14px;
+      background: linear-gradient(145deg, var(--coffee-light), var(--bistre-deep));
+    }
+
+    .frame-scrapbook {
+      border-radius: 20px;
+    }
+
+    .frame-scrapbook .frame-inner {
+      aspect-ratio: 4 / 3;
+      border-radius: 12px;
+      background:
+        radial-gradient(circle at top right, rgba(203, 183, 153, 0.65), transparent 62%),
+        linear-gradient(135deg, var(--coffee-dark) 0%, var(--bistre-deep) 100%);
+    }
+
+    .frame-scrapbook .frame-inner img {
+      object-fit: contain;
+      padding: 10px;
+    }
+
+    .frame-lookbook {
+      border-radius: 24px;
+    }
+
+    .frame-lookbook .frame-inner {
+      aspect-ratio: 3 / 4;
+      border-radius: 14px;
+      background: linear-gradient(160deg, var(--beige-warm) 0%, var(--khaki-deep) 100%);
+    }
+
+    .frame-lookbook .frame-inner img {
+      object-fit: contain;
+      padding: 10px;
+    }
+
+    figcaption {
+      margin-top: 12px;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.04rem;
+      color: var(--coffee-dark);
+      text-align: center;
+    }
+
+    /* ROOTS & PASSIONS */
+    .roots-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .lead-quote {
+      font-family: var(--font-serif);
+      font-size: clamp(1.45rem, 2.4vw, 2rem);
+      line-height: 1.35;
+      color: var(--bistre-deep);
+      margin-bottom: 20px;
+      padding-left: 20px;
+      border-left: 3px solid var(--coffee);
+    }
+
+    .roots-text p {
+      color: var(--coffee-dark);
+      margin-bottom: 24px;
+      font-size: 1.02rem;
+    }
+
+    .passion-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .passion-tag {
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--bistre-soft), var(--bistre-deep));
+      color: var(--beige-pure);
+      border: 1px solid rgba(203, 183, 153, 0.35);
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+    }
+
+    .passion-tag:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 10px 20px rgba(36, 18, 14, 0.22);
+    }
+
+    .passion-tag.selected {
+      background: linear-gradient(135deg, var(--coffee-light), var(--coffee-dark));
+      box-shadow: 0 0 0 3px rgba(160, 120, 86, 0.35);
+    }
+
+    .passion-note-box {
+      padding: 14px 18px;
+      border-radius: var(--radius-sm);
+      background: rgba(252, 252, 235, 0.72);
+      border: 1px dashed rgba(111, 77, 56, 0.42);
+      font-size: 0.92rem;
+      color: var(--bistre-soft);
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+    }
+
+    .roots-frames {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    /* REUTERS-INSPIRED SCROLLYTELLING MATRIX */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .filter-pill {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(111, 77, 56, 0.35);
+      background: rgba(252, 252, 235, 0.7);
+      color: var(--bistre);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .filter-pill:hover {
+      background: rgba(203, 183, 153, 0.45);
+    }
+
+    .filter-pill.active {
+      background: var(--bistre);
+      color: var(--beige-pure);
+      border-color: var(--bistre);
+    }
+
+    .scrolly-layout {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .sticky-viz {
+      position: sticky;
+      top: 84px;
+    }
+
+    .viz-card {
+      background: linear-gradient(165deg, rgba(252, 252, 235, 0.9), rgba(237, 230, 209, 0.82));
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(111, 77, 56, 0.32);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: 0 26px 64px rgba(36, 18, 14, 0.13);
+    }
+
+    .viz-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .viz-stat {
+      font-family: var(--font-serif);
+      font-size: clamp(2.7rem, 4.6vw, 3.9rem);
+      line-height: 1;
+      color: var(--bistre-deep);
+      font-weight: 600;
+    }
+
+    .viz-stat-label {
+      font-size: 0.92rem;
+      color: var(--coffee-dark);
+      margin-top: 6px;
+    }
+
+    .reset-filter-btn {
+      background: rgba(252, 252, 235, 0.75);
+      border: 1px solid var(--chamoisee);
+      color: var(--bistre);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .reset-filter-btn:hover {
+      background: var(--bistre);
+      color: var(--beige-pure);
+    }
+
+    .dot-matrix {
+      display: grid;
+      grid-template-columns: repeat(24, 1fr);
+      gap: 7px;
+      padding: 18px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(145deg, rgba(203, 183, 153, 0.28), rgba(160, 120, 86, 0.14));
+      border: 1px solid rgba(129, 123, 115, 0.28);
+    }
+
+    .life-dot {
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      background-color: rgba(129, 123, 115, 0.28);
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      transition:
+        transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.28s ease,
+        box-shadow 0.25s ease,
+        opacity 0.25s ease;
+    }
+
+    .life-dot:hover,
+    .life-dot.inspected {
+      transform: scale(1.55);
+      box-shadow: 0 0 0 3px rgba(61, 33, 26, 0.28);
+      z-index: 3;
+    }
+
+    .life-dot.neighbor {
+      transform: scale(1.22);
+    }
+
+    .life-dot.active-roots {
+      background: radial-gradient(circle at 30% 30%, var(--chamoisee-light), var(--chamoisee));
+    }
+
+    .life-dot.active-growth {
+      background: radial-gradient(circle at 30% 30%, var(--coffee-light), var(--coffee));
+    }
+
+    .life-dot.active-now {
+      background: radial-gradient(circle at 30% 30%, var(--bistre-soft), var(--bistre-deep));
+    }
+
+    .life-dot.dimmed {
+      opacity: 0.2;
+    }
+
+    .dot-inspector {
+      margin-top: 18px;
+      min-height: 70px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, rgba(252, 252, 235, 0.88), rgba(223, 203, 178, 0.45));
+      border-left: 4px solid var(--coffee);
+    }
+
+    .inspector-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--coffee-dark);
+      margin-bottom: 4px;
+    }
+
+    .inspector-text {
+      font-size: 0.93rem;
+      color: var(--bistre-deep);
+    }
+
+    .viz-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(111, 77, 56, 0.18);
+      font-size: 0.81rem;
+      color: var(--gray-dark);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .legend-swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+
+    .story-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+      padding-bottom: 40px;
+    }
+
+    .story-card {
+      padding: 28px 30px;
+      border-radius: var(--radius-md);
+      background: rgba(252, 252, 235, 0.68);
+      border: 1px solid rgba(111, 77, 56, 0.22);
+      transition: all 0.35s ease;
+      cursor: pointer;
+    }
+
+    .story-card:hover {
+      border-color: var(--chamoisee);
+      background: rgba(252, 252, 235, 0.84);
+    }
+
+    .story-card.is-active {
+      background: linear-gradient(155deg, rgba(252, 252, 235, 0.97), rgba(237, 230, 209, 0.88));
+      border-color: var(--bistre);
+      box-shadow: 0 22px 46px rgba(36, 18, 14, 0.12);
+      transform: translateX(6px);
+    }
+
+    .step-kicker {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--coffee-light);
+      margin-bottom: 8px;
+    }
+
+    .story-card h3 {
+      margin-bottom: 10px;
+    }
+
+    .story-card p {
+      color: var(--coffee-dark);
+      font-size: 0.98rem;
+    }
+
+    /* CV SECTION */
+    .cv-columns {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+    }
+
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .cv-card {
+      padding: 22px 24px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(150deg, rgba(252, 252, 235, 0.84), rgba(223, 203, 178, 0.36));
+      border: 1px solid rgba(111, 77, 56, 0.25);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .cv-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--coffee);
+      box-shadow: 0 16px 34px rgba(36, 18, 14, 0.1);
+    }
+
+    .cv-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .cv-role {
+      font-weight: 600;
+      font-size: 1.02rem;
+      color: var(--bistre-deep);
+    }
+
+    .cv-period {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--coffee);
+      background: rgba(203, 183, 153, 0.45);
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .cv-desc {
+      font-size: 0.94rem;
+      color: var(--coffee-dark);
+    }
+
+    .mt-lg {
+      margin-top: 34px;
+    }
+
+    .trait-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 18px;
+    }
+
+    .trait-list li {
+      position: relative;
+      padding: 8px 12px 8px 24px;
+      border-radius: 10px;
+      background: rgba(252, 252, 235, 0.52);
+      font-size: 0.91rem;
+      color: var(--bistre-soft);
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .trait-list li:hover {
+      background: rgba(223, 203, 178, 0.55);
+      transform: translateX(3px);
+    }
+
+    .trait-list li::before {
+      content: "";
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--coffee);
+    }
+
+    .lang-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .lang-pill {
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, rgba(203, 183, 153, 0.52), rgba(160, 120, 86, 0.22));
+      border: 1px solid rgba(111, 77, 56, 0.32);
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--bistre-deep);
+    }
+
+    /* FOOTER */
+    .contact-footer {
+      margin-top: 96px;
+      padding: 58px 36px 72px;
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+      background: linear-gradient(180deg, rgba(111, 77, 56, 0.12) 0%, rgba(61, 33, 26, 0.22) 100%);
+      border-top: 1px solid rgba(111, 77, 56, 0.34);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 32px;
+    }
+
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.98rem;
+      color: var(--bistre-soft);
+    }
+
+    .contact-details a {
+      color: var(--bistre-deep);
+      font-weight: 500;
+      text-decoration: none;
+      border-bottom: 1px solid var(--coffee);
+      width: fit-content;
+      transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .contact-details a:hover {
+      color: var(--coffee);
+      border-bottom-color: var(--bistre-deep);
+      transform: translateX(3px);
+    }
+
+    @media (max-width: 960px) {
+      .hero,
+      .roots-grid,
+      .scrolly-layout,
+      .cv-columns {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: auto;
+        padding-top: 96px;
+      }
+
+      .sticky-viz {
+        position: relative;
+        top: 0;
+      }
+
+      .dot-matrix {
+        grid-template-columns: repeat(16, 1fr);
+        gap: 6px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .page-flow {
+        padding: 0 18px;
+      }
+
+      .contact-footer {
+        padding: 44px 20px 60px;
+      }
+
+      .roots-frames,
+      .trait-list {
+        grid-template-columns: 1fr;
+      }
+
+      .dot-matrix {
+        grid-template-columns: repeat(12, 1fr);
+      }
+    }
+    .contact-details {
+  gap: 10px;
+}
+
+.contact-details a {
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.contact-details a:hover {
+  color: var(--coffee);
+  border-bottom-color: var(--bistre);
+}
+  </style>
+</head>
+<body>
+  <div class="scroll-track" aria-hidden="true">
+    <div class="scroll-fill"></div>
+  </div>
+  <div class="continuous-bg" aria-hidden="true"></div>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Top-Right Language Switcher (GEO default -> ENG) -->
+  <header class="topbar">
+    <div class="lang-switch" role="group" aria-label="Language selector">
+      <button type="button" class="lang-btn active" data-lang="ka">GEO</button>
+      <span class="lang-divider">/</span>
+      <button type="button" class="lang-btn" data-lang="en">ENG</button>
+    </div>
+  </header>
+
+  <main class="page-flow">
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="hero-copy reveal-on-scroll">
+        <p class="eyebrow" data-i18n="heroEyebrow"></p>
+        <h1 class="hero-title" data-i18n="heroTitle"></h1>
+        <p class="hero-subtitle" data-i18n="heroSubtitle"></p>
+        <div class="hero-meta" id="heroMeta"></div>
+      </div>
+
+      <div class="hero-visual reveal-on-scroll">
+        <figure class="editorial-frame frame-arch">
+          <div class="frame-inner">
+            <img
+              src="IMG_2796.JPG.jpeg"
+              alt="Ninutsa Chargeishvili portrait"
+              onerror="this.parentElement.classList.add('img-missing')"
+            />
+          </div>
+          <figcaption data-i18n="captionPortrait"></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- CHILDHOOD & CREATIVE ROOTS + THEMED PHOTO FRAMES -->
+    <section class="roots-section reveal-on-scroll">
+      <div class="section-header">
+        <span class="section-index">01</span>
+        <h2 data-i18n="rootsHeading"></h2>
+      </div>
+
+      <div class="roots-grid">
+        <div class="roots-text">
+          <p class="lead-quote" data-i18n="rootsLead"></p>
+          <p data-i18n="rootsBody"></p>
+          <div class="passion-tags" id="passionTags"></div>
+          <div class="passion-note-box" id="passionNoteBox"></div>
+        </div>
+
+        <div class="roots-frames">
+          <figure class="editorial-frame frame-scrapbook">
+            <div class="frame-inner">
+              <img
+                src="ninuca small-Photoroom.png"
+                alt="Childhood memory"
+                onerror="this.parentElement.classList.add('img-missing')"
+              />
+            </div>
+            <figcaption data-i18n="captionChildhood"></figcaption>
+          </figure>
+
+          <figure class="editorial-frame frame-lookbook">
+            <div class="frame-inner">
+              <img
+                src="ninuca big-Photoroom.png"
+                alt="Full length portrait"
+                onerror="this.parentElement.classList.add('img-missing')"
+              />
+            </div>
+            <figcaption data-i18n="captionFull"></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- REUTERS-INSPIRED INTERACTIVE LIFE MATRIX SCROLLYTELLING -->
+    <section class="matrix-section reveal-on-scroll" id="life-story">
+      <div class="section-header">
+        <span class="section-index">02</span>
+        <h2 data-i18n="matrixHeading"></h2>
+      </div>
+      <p class="section-intro" data-i18n="matrixIntro"></p>
+
+      <div class="filter-bar" id="matrixFilterBar"></div>
+
+      <div class="scrolly-layout">
+        <div class="sticky-viz">
+          <div class="viz-card">
+            <div class="viz-top">
+              <div>
+                <div class="viz-stat" id="vizStatNumber">00</div>
+                <div class="viz-stat-label" id="vizStatLabel"></div>
+              </div>
+              <button type="button" class="reset-filter-btn" id="resetDotsBtn" data-i18n="resetFilter"></button>
+            </div>
+
+            <div
+              class="dot-matrix"
+              id="dotMatrix"
+              role="group"
+              aria-label="Interactive life timeline matrix"
+            ></div>
+
+            <div class="dot-inspector" id="dotInspector">
+              <span class="inspector-tag" id="inspectorTag"></span>
+              <p class="inspector-text" id="inspectorText"></p>
+            </div>
+
+            <div class="viz-legend" id="vizLegend"></div>
+          </div>
+        </div>
+
+        <div class="story-steps" id="storySteps"></div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE, EDUCATION & SKILLS FROM CV -->
+    <section class="cv-section reveal-on-scroll">
+      <div class="section-header">
+        <span class="section-index">03</span>
+        <h2 data-i18n="cvHeading"></h2>
+      </div>
+
+      <div class="cv-columns">
+        <div class="cv-column">
+          <h3 data-i18n="expTitle"></h3>
+          <div class="timeline-list" id="experienceList"></div>
+        </div>
+
+        <div class="cv-column">
+          <h3 data-i18n="eduTitle"></h3>
+          <div class="timeline-list" id="educationList"></div>
+
+          <h3 class="mt-lg" data-i18n="skillsTitle"></h3>
+          <ul class="trait-list" id="skillsList"></ul>
+
+          <h3 class="mt-lg" data-i18n="langTitle"></h3>
+          <div class="lang-pills" id="languagesList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT / FOOTER -->
+    <footer class="contact-footer reveal-on-scroll">
+      <div class="footer-inner">
+        <div>
+          <p class="eyebrow" data-i18n="contactEyebrow"></p>
+          <h2 data-i18n="contactHeading"></h2>
+        </div>
+        <div class="contact-details" id="contactDetails"></div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // ჩასვი შენი ზუსტი LinkedIn ლინკი ქვემოთ:
+    const LINKEDIN_URL = "https://www.linkedin.com/in/ninuca-chargeishvili-306251302/";
+    const CONTENT = {
+      ka: {
+        pageTitle: "ნინუცა ჩარგეიშვილი | პორტფოლიო",
+        heroEyebrow: "PR & კომუნიკაციები • შემოქმედებითი ისტორია",
+        heroTitle: "ნინუცა ჩარგეიშვილი",
+        heroSubtitle:
+          "კავკასიის უნივერსიტეტის PR და კომუნიკაციების ფაკულტეტის მეორეკურსელი სტუდენტი, რომლისთვისაც ყველა გამოცდილება — სცენიდან და სახელოსნოდან მარკეტინგამდე — ერთი დიდი შემოქმედებითი ძიების ნაწილია.",
+        heroMeta: [
+          "დაბადების თარიღი 27 / 01 / 2008",
+          "თბილისი, საქართველო",
+          "კავკასიის უნივერსიტეტი (II კურსი)"
+        ],
+        captionPortrait: " 💕 ",
+        captionChildhood: "ბავშვობის მოგონებები",
+        captionFull: "დღევანდელი ნაბიჯები",
+
+        rootsHeading: " საიდან დაიწყო ყველაფერი ",
+        rootsLead:
+          "პატარაობიდანვე ყველაფრით და ყველაფრის მიმართ ვიყავი გატაცებული - მინდოდა შემეგრძნო, შემექმნა და გამომეცადა ყველანაირი სიახლე.",
+        rootsBody:
+          "ვცეკვავდი ქართულ ფოლკლორულ ანსამბლ „სუხიშვილებში“, ვმღეროდი „ბინულში“, ვუკრავდი გიტარაზე, ვხატავდი, ვძერწავდი თიხით, ვაკეთებდი ორიგამის და მუდმივად ახალ ნივთებს ვიგონებდი. სწორედ ამ მრავალფეროვნებამ მასწავლა ადამიანებთან ემოციური კავშირის დამყარება და იდეების ცოცხალ ფორმებად ქცევა.",
+        passionDefaultNote: "დააჭირე ნებისმიერ გატაცებას ქვემოთ, რომ ნახო როგორ უკავშირდება ჩემს დღევანდელ კომუნიკაციას.",
+        passions: [
+          {
+            label: "სუხიშვილები",
+            note: "6 წლის განმავლობაში გამოცდილმა ქართული ცეკვის რიტმმა და სცენის დისციპლინამ მასწავლა სხეულის ენა, ემოციის ზუსტი გადმოცემა და აუდიტორიასთან კავშირი."
+          },
+          {
+            label: "ბინული",
+            note: "სიმღერამ და ჰარმონიამ გამომიმუშავა მოსმენის, რიტმისა და გუნდური ჟღერადობის შეგრძნება."
+          },
+          {
+            label: "გიტარა",
+            note: "გიტარაზე დაკვრამ მასწავლა მოთმინება, საკუთარი განწყობის მუსიკად ქცევა და დეტალების მოსმენა."
+          },
+          {
+            label: "ხატვა",
+            note: "ხატვამ განმივითარა ვიზუალური ხედვა, ფერების ბალანსი და ესთეტიკური გემოვნება."
+          },
+          {
+            label: "თიხაზე მუშაობა",
+            note: "თიხით ძერწვამ შემაყვარა ფორმის შეგრძნება - როცა იდეას საკუთარი ხელებით აძლევ მოცულობას."
+          },
+          {
+            label: "ორიგამი",
+            note: "ერთი ფურცლისგან რთული ფიგურების აწყობამ მასწავლა სიზუსტე, ლოგიკა და მინიმალური რესურსით ახალი ფორმის შექმნა."
+          },
+          {
+            label: "ახალი იდეების შექმნა",
+            note: "მუდმივი გამოგონება და ექსპერიმენტი დღეს PR-სა და მარკეტინგში ახალი კამპანიებისა და ისტორიების მოფიქრებაში მეხმარება."
+          }
+        ],
+
+        matrixHeading: "ჩემი ცხოვრების თვეების ინტერაქტიული რუკა",
+        matrixIntro:
+          " აქ თითოეული წერტილი ჩემი ცხოვრების ერთ თვეს წარმოადგენს (2008 წლის იანვრიდან დღემდე).",
+        filters: [
+          { id: "all", label: "ყველა თვე (227)" },
+          { id: "roots", label: "ბავშვობა და ხელოვნება" },
+          { id: "growth", label: "სკოლა და პირველი სამუშაო" },
+          { id: "now", label: "PR, მარკეტინგი და სწავლება" }
+        ],
+        resetFilter: "განულება",
+        inspectorDefaultTag: "ინტერაქტიული მინიშნება",
+        inspectorDefaultText: "გადაატარეთ კურსორი ან დააჭირეთ ნებისმიერ წერტილს — მეზობელი წერტილებიც გამოეხმაურება და ნახავთ იმ თვის ამბავს.",
+        legend: [
+          { label: "ბავშვობა და ხელოვნება", color: "#A07856" },
+          { label: "სკოლა, პირველი სამუშაო და ზრდა", color: "#6F4D38" },
+          { label: "PR, მარკეტინგი და სწავლება", color: "#3D211A" }
+        ],
+        steps: [
+          {
+            id: "all",
+            kicker: "2008 — 2026 • სრული სურათი",
+            title: "227 თვე ცნობისმოყვარეობისა და მოძრაობის",
+            text: "2008 წლის 27 იანვრიდან მოყოლებული თითოეული თვე ჩემი ხასიათის ფორმირების ნაწილია — ფოლკლორული რიტმიდან და სახელოვნებო გატაცებებიდან თანამედროვე კომუნიკაციებამდე.",
+            statNumber: "227",
+            statLabel: "თვე 2008 წლის იანვრიდან 2026 წლის დეკემბრამდე"
+          },
+          {
+            id: "roots",
+            kicker: "თავი 01 • ბავშვობის სამყარო",
+            title: "სუხიშვილები, ბინული, გიტარა, თიხა და ორიგამი",
+            text: "პატარაობიდან ყველაფრით გატაცებულს მომწონდა მოძრაობა სცენაზე, ხმის ჟღერადობა, ფერები, თიხის ფორმები და ქაღალდისგან ახალი ფიგურების აწყობა. ამ გამოცდილებამ მომცა შემოქმედებითი სითამამე.",
+            statNumber: "7+",
+            statLabel: "ბავშვობის შემოქმედებითი მიმართულება და გატაცება"
+          },
+          {
+            id: "growth",
+            kicker: "თავი 02 • სკოლა და პირველი პრაქტიკული გამოცდილება",
+            title: "სსიპ N65 საჯარო სკოლა, ბარისტა და გაყიდვები",
+            text: "2025 წელს დავამთავრე სსიპ N65 საჯარო სკოლა. პარალელურად ვიმუშავე Dunkin’-ში ბარისტას პოზიციაზე (2 თვე) და MegaHolding-ში გაყიდვების მენეჯერად (3 თვე) — ვისწავლე სისწრაფე, პასუხისმგებლობა და ადამიანებთან ურთიერთობა.",
+            statNumber: "2025",
+            statLabel: "სკოლის დასრულება და პირველი პროფესიული ნაბიჯები"
+          },
+          {
+            id: "now",
+            kicker: "თავი 03 • PR, Kinotech და მოსწავლეების მომზადება",
+            title: "კავკასიის უნივერსიტეტი, მარკეტინგი და რეპეტიტორობა",
+            text: "ვარ კავკასიის უნივერსიტეტის PR და კომუნიკაციების II კურსის სტუდენტი. მაქვს 3-თვიანი გამოცდილება IT კომპანია Kinotech-ის მარკეტინგის გუნდში და ვამზადებ მოსწავლეებს ქართულსა და ინგლისურში.",
+            statNumber: "B2+",
+            statLabel: "ინგლისურის დონე • აქტიური PR, მარკეტინგი და სწავლება"
+          }
+        ],
+
+        cvHeading: "გამოცდილება, განათლება და უნარები",
+        expTitle: "სამუშაო გამოცდილება",
+        experience: [
+          {
+            role: "მარკეტინგის გუნდის წევრი — Kinotech (IT Developer)",
+            period: "3 თვე",
+            desc: "მარკეტინგის გუნდთან ერთად მუშაობის გამოცდილება ტექნოლოგიურ კომპანიაში."
+          },
+          {
+            role: "გაყიდვების მენეჯერი — MegaHolding",
+            period: "3 თვე",
+            desc: "სახანძრო უსაფრთხოების კომპანიაში კლიენტებთან კომუნიკაცია და გაყიდვების პროცესებში ჩართულობა."
+          },
+          {
+            role: "ბარისტა — Dunkin’",
+            period: "2 თვე",
+            desc: "სწრაფ და დინამიკურ გარემოში მომსახურება, მულტიტასკინგი და პუნქტუალურობა."
+          },
+          {
+            role: "მოსწავლეების მომზადება (ქართული და ინგლისური)",
+            period: "აქტიური",
+            desc: "ინდივიდუალური მეცადინეობები და მოსწავლეების მხარდაჭერა ქართულ და ინგლისურ ენებში."
+          }
+        ],
+        eduTitle: "განათლება",
+        education: [
+          {
+            role: "კავკასიის უნივერსიტეტი — მეორეკურსელი სტუდენტი",
+            period: "მიმდინარე (II კურსი)",
+            desc: "ფაკულტეტი: PR და კომუნიკაციები."
+          },
+          {
+            role: "სსიპ N65 საჯარო სკოლა — სრული ზოგადი განათლების ატესტატი",
+            period: "2025 წ.",
+            desc: "თბილისი, საქართველო."
+          }
+        ],
+        skillsTitle: "ძლიერი მხარეები",
+        skills: [
+          "მაღალი პასუხისმგებლობა",
+          "მარტივი კონტაქტი სხვადასხვა ტიპის ადამიანებთან",
+          "გუნდური და ინდივიდუალური მუშაობა",
+          "სწრაფი სწავლა და ადაპტაცია",
+          "სწრაფი გადაწყვეტილებები სტრესულ პირობებში",
+          "მულტიტასკინგი",
+          "დისციპლინა და პუნქტუალურობა",
+          "საერთო ენის სწრაფი გამონახვა"
+        ],
+        langTitle: "ენები",
+        languages: [
+          "ქართული — მშობლიური",
+          "ინგლისური — B2+",
+          "რუსული — საკომუნიკაციო დონე"
+        ],
+
+        contactEyebrow: "კონტაქტი",
+        contactHeading: "ასე შეძლებთ ჩემთან დაკავშირებას",
+        addressLabel: "მისამართი: თბილისი, გორგასლის N10"
+      },
+
+      en: {
+        pageTitle: "Ninutsa Chargeishvili | Portfolio",
+        heroEyebrow: "PR & Communications • Creative Storyteller",
+        heroTitle: "Ninutsa Chargeishvili",
+        heroSubtitle:
+          "Second-year PR & Communications student at Caucasus University whose path—from stage and studio to marketing and tutoring—is driven by curiosity, craft, and human connection.",
+        heroMeta: [
+          "Born Jan 27, 2008",
+          "Tbilisi, Georgia",
+          "Caucasus University (Year 2)"
+        ],
+        captionPortrait: "Evenings in Tbilisi — poise and atmosphere",
+        captionChildhood: "Childhood archive — from dance and song to curiosity",
+        captionFull: "Stepping forward — elegance and adaptability",
+
+        rootsHeading: "Childhood Passions & Creative Roots",
+        rootsLead:
+          "“Ever since I was little, I was passionate about everything and anything—eager to try, feel, and invent new things.”",
+        rootsBody:
+          "I danced in the Georgian folklore ensemble Sukhishvilebi, sang in Binuli, played guitar, drew, sculpted with clay, folded origami, and constantly created new things. Those early creative outlets shaped how I connect with people and turn ideas into expressive stories.",
+        passionDefaultNote: "Click any passion pill below to see how it shapes my communication style today.",
+        passions: [
+          {
+            label: "Sukhishvilebi",
+            note: "Georgian folk dance rhythm and stage discipline taught me body language, emotional presence, and audience connection."
+          },
+          {
+            label: "Binuli",
+            note: "Singing and harmony built my ear for rhythm, nuance, and collective expression."
+          },
+          {
+            label: "Guitar",
+            note: "Playing guitar taught me patience, translating mood into sound, and listening closely to details."
+          },
+          {
+            label: "Drawing",
+            note: "Drawing sharpened my visual eye, sense of proportion, and aesthetic balance."
+          },
+          {
+            label: "Clay Work",
+            note: "Working with clay gave me a tactile sense of shaping raw ideas into tangible form."
+          },
+          {
+            label: "Origami",
+            note: "Folding complex shapes from a single sheet trained precision, logic, and inventive problem-solving."
+          },
+          {
+            label: "Creating New Things",
+            note: "Constant inventing and experimenting fuels how I craft campaigns and stories in PR and marketing."
+          }
+        ],
+
+        matrixHeading: "Interactive Months-of-My-Life Matrix",
+        matrixIntro:
+          "Inspired by Reuters visual storytelling, each dot represents one month of my life from January 2008 through December 2026. Use the filters, scroll through chapters, or hover/click any dot.",
+        filters: [
+          { id: "all", label: "All Months (227)" },
+          { id: "roots", label: "Childhood & Arts" },
+          { id: "growth", label: "School & Early Roles" },
+          { id: "now", label: "PR, Marketing & Tutoring" }
+        ],
+        resetFilter: "Reset",
+        inspectorDefaultTag: "Interactive Dot Inspector",
+        inspectorDefaultText: "Hover or click any dot to trigger a gentle ripple across nearby months and read that month's story.",
+        legend: [
+          { label: "Childhood & Arts", color: "#A07856" },
+          { label: "School, Early Roles & Growth", color: "#6F4D38" },
+          { label: "PR, Marketing & Tutoring", color: "#3D211A" }
+        ],
+        steps: [
+          {
+            id: "all",
+            kicker: "2008 — 2026 • Full Canvas",
+            title: "227 Months of Curiosity & Motion",
+            text: "Every month since January 27, 2008 has added another layer—moving from folk dance rhythm and hands-on studio crafts to university communications and real-world teams.",
+            statNumber: "227",
+            statLabel: "Months from January 2008 to December 2026"
+          },
+          {
+            id: "roots",
+            kicker: "Chapter 01 • Early Passions",
+            title: "Sukhishvilebi, Binuli, Guitar, Clay & Origami",
+            text: "Being passionate about everything from a young age meant exploring Georgian folk dance with Sukhishvilebi, singing in Binuli, playing guitar, drawing, working with clay, making origami, and inventing new things.",
+            statNumber: "7+",
+            statLabel: "Early artistic pursuits & creative habits"
+          },
+          {
+            id: "growth",
+            kicker: "Chapter 02 • School & First Work Experience",
+            title: "Public School N65, Barista & Sales",
+            text: "Graduated from Public School N65 in 2025. Along the way, I worked as a barista at Dunkin’ (2 months) and in sales at fire-safety company MegaHolding (3 months), building speed, accountability, and people skills.",
+            statNumber: "2025",
+            statLabel: "High school diploma & early hands-on work"
+          },
+          {
+            id: "now",
+            kicker: "Chapter 03 • PR, Kinotech & Tutoring",
+            title: "Caucasus University, Marketing & Teaching",
+            text: "Second-year PR & Communications student at Caucasus University, with 3 months working alongside the marketing team at IT developer Kinotech, while tutoring students in Georgian and English.",
+            statNumber: "B2+",
+            statLabel: "English proficiency • Active PR, marketing & tutoring"
+          }
+        ],
+
+        cvHeading: "Experience, Education & Strengths",
+        expTitle: "Work Experience",
+        experience: [
+          {
+            role: "Marketing Team Experience — Kinotech (IT Developer)",
+            period: "3 months",
+            desc: "Collaborated with the marketing team at an IT development company."
+          },
+          {
+            role: "Sales Manager — MegaHolding",
+            period: "3 months",
+            desc: "Worked in client communication and sales at a fire-safety company."
+          },
+          {
+            role: "Barista — Dunkin’",
+            period: "2 months",
+            desc: "Delivered fast-paced customer service requiring multitasking and punctuality."
+          },
+          {
+            role: "Georgian & English Tutor",
+            period: "Active",
+            desc: "Tutoring and guiding students in Georgian and English."
+          }
+        ],
+        eduTitle: "Education",
+        education: [
+          {
+            role: "Caucasus University — 2nd-Year Undergraduate Student",
+            period: "Current (Year 2)",
+            desc: "Faculty of PR and Communications."
+          },
+          {
+            role: "LEPL Public School N65 — High School Diploma",
+            period: "2025",
+            desc: "Tbilisi, Georgia."
+          }
+        ],
+        skillsTitle: "Core Strengths",
+        skills: [
+          "Strong sense of responsibility",
+          "Easy rapport with diverse people",
+          "Team & independent work",
+          "Fast learning & adaptability",
+          "Quick, effective decisions under pressure",
+          "Multitasking",
+          "Disciplined & punctual",
+          "Finding common ground quickly"
+        ],
+        langTitle: "Languages",
+        languages: [
+          "Georgian — Native",
+          "English — B2+",
+          "Russian — Conversational"
+        ],
+
+        contactEyebrow: "Contact",
+        contactHeading: "Let’s Build Meaningful Communication",
+        addressLabel: "10 Gorgasali St, Tbilisi"
+      }
+    };
+
+    const START_YEAR = 2008;
+    const START_MONTH = 0;
+    const END_YEAR = 2026;
+    const END_MONTH = 11;
+
+    let currentLang = "ka";
+    let activeStepId = "all";
+    let inspectedMonthIndex = null;
+    let selectedPassionIdx = null;
+
+    function getTotalMonths() {
+      return (END_YEAR - START_YEAR) * 12 + (END_MONTH - START_MONTH) + 1;
+    }
+
+    function getMonthCategory(index) {
+      if (index < 156) return "roots";
+      if (index < 210) return "growth";
+      return "now";
+    }
+
+    function getMonthDateLabel(index, lang) {
+      const total = START_MONTH + index;
+      const year = START_YEAR + Math.floor(total / 12);
+      const monthIdx = total % 12;
+
+      const kaMonths = [
+        "იანვარი", "თებერვალი", "მარტი", "აპრილი", "მაისი", "ივნისი",
+        "ივლისი", "აგვისტო", "სექტემბერი", "ოქტომბერი", "ნოემბერი", "დეკემბერი"
+      ];
+      const enMonths = [
+        "January", "February", "March", "April", "May", "June",
+        "July", "August", "September", "October", "November", "December"
+      ];
+
+      const monthName = lang === "ka" ? kaMonths[monthIdx] : enMonths[monthIdx];
+      return `${monthName} ${year}`;
+    }
+
+    function getMonthStoryNote(index, lang) {
+      const dateLabel = getMonthDateLabel(index, lang);
+      const cat = getMonthCategory(index);
+
+      if (index === 0) {
+        return lang === "ka"
+          ? `${dateLabel} (დაბ. 27 იანვარი) — ისტორიის დასაწყისი თბილისში.`
+          : `${dateLabel} (Born Jan 27) — Where the story begins in Tbilisi.`;
+      }
+      if (cat === "roots") {
+        return lang === "ka"
+          ? `${dateLabel} — ბავშვობის ძიებები: სუხიშვილები, ბინული, გიტარა, ხატვა, თიხა და ორიგამი.`
+          : `${dateLabel} — Childhood curiosity: Sukhishvilebi, Binuli, guitar, drawing, clay & origami.`;
+      }
+      if (cat === "growth") {
+        return lang === "ka"
+          ? `${dateLabel} — სსიპ N65 სკოლა, ზრდა და პირველი პრაქტიკული გამოცდილება (Dunkin’, MegaHolding).`
+          : `${dateLabel} — Public School N65, growing up, and early roles at Dunkin’ & MegaHolding.`;
+      }
+      return lang === "ka"
+        ? `${dateLabel} — კავკასიის უნივერსიტეტის PR & კომუნიკაციები, Kinotech-ის მარკეტინგი და მოსწავლეების მომზადება.`
+        : `${dateLabel} — Caucasus University PR & Communications, Kinotech marketing & tutoring.`;
+    }
+
+    function renderStaticTexts() {
+      const dict = CONTENT[currentLang];
+      document.documentElement.lang = currentLang;
+      document.title = dict.pageTitle;
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) {
+          el.textContent = dict[key];
+        }
+      });
+
+      document.getElementById("heroMeta").innerHTML = dict.heroMeta
+        .map((item) => `<span class="meta-chip">${item}</span>`)
+        .join("");
+
+      // Interactive Passion Pills
+      const passionTagsEl = document.getElementById("passionTags");
+      passionTagsEl.innerHTML = dict.passions
+        .map(
+          (p, idx) => `
+          <button type="button" class="passion-tag ${selectedPassionIdx === idx ? "selected" : ""}" data-pidx="${idx}">
+            ${p.label}
+          </button>`
+        )
+        .join("");
+
+      passionTagsEl.querySelectorAll(".passion-tag").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.pidx);
+          selectedPassionIdx = selectedPassionIdx === idx ? null : idx;
+          renderPassionNote();
+          passionTagsEl.querySelectorAll(".passion-tag").forEach((b) => {
+            b.classList.toggle("selected", Number(b.dataset.pidx) === selectedPassionIdx);
+          });
+          if (selectedPassionIdx !== null) {
+            setActiveStep("roots");
+          }
+        });
+      });
+
+      renderPassionNote();
+
+      // Matrix Filter Bar
+      const filterBarEl = document.getElementById("matrixFilterBar");
+      filterBarEl.innerHTML = dict.filters
+        .map(
+          (f) => `
+          <button type="button" class="filter-pill ${activeStepId === f.id ? "active" : ""}" data-filter="${f.id}">
+            ${f.label}
+          </button>`
+        )
+        .join("");
+
+      filterBarEl.querySelectorAll(".filter-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          setActiveStep(btn.dataset.filter);
+        });
+      });
+
+      document.getElementById("vizLegend").innerHTML = dict.legend
+        .map(
+          (item) => `
+          <span class="legend-item">
+            <span class="legend-swatch" style="background:${item.color}"></span>
+            <span>${item.label}</span>
+          </span>`
+        )
+        .join("");
+
+      const stepsEl = document.getElementById("storySteps");
+      stepsEl.innerHTML = dict.steps
+        .map(
+          (step) => `
+          <article class="story-card ${activeStepId === step.id ? "is-active" : ""}" data-step="${step.id}">
+            <div class="step-kicker">${step.kicker}</div>
+            <h3>${step.title}</h3>
+            <p>${step.text}</p>
+          </article>`
+        )
+        .join("");
+
+      stepsEl.querySelectorAll(".story-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          setActiveStep(card.getAttribute("data-step"));
+        });
+      });
+
+      document.getElementById("experienceList").innerHTML = dict.experience
+        .map(
+          (item) => `
+          <div class="cv-card">
+            <div class="cv-card-top">
+              <div class="cv-role">${item.role}</div>
+              <div class="cv-period">${item.period}</div>
+            </div>
+            <p class="cv-desc">${item.desc}</p>
+          </div>`
+        )
+        .join("");
+
+      document.getElementById("educationList").innerHTML = dict.education
+        .map(
+          (item) => `
+          <div class="cv-card">
+            <div class="cv-card-top">
+              <div class="cv-role">${item.role}</div>
+              <div class="cv-period">${item.period}</div>
+            </div>
+            <p class="cv-desc">${item.desc}</p>
+          </div>`
+        )
+        .join("");
+
+      document.getElementById("skillsList").innerHTML = dict.skills
+        .map((s) => `<li>${s}</li>`)
+        .join("");
+
+      document.getElementById("languagesList").innerHTML = dict.languages
+        .map((l) => `<span class="lang-pill">${l}</span>`)
+        .join("");
+
+      const gmailComposeUrl =
+        "https://mail.google.com/mail/?view=cm&fs=1&to=ninutsacharge@gmail.com";
+      const linkedinLabel =
+        currentLang === "ka" ? "LinkedIn პროფილი" : "LinkedIn Profile";
+
+      document.getElementById("contactDetails").innerHTML = `
+        <div>${dict.addressLabel}</div>
+        <a href="mailto:ninutsacharge@gmail.com">ninutsacharge@gmail.com</a>
+        <a href="${gmailComposeUrl}" target="_blank" rel="noopener noreferrer">Gmail</a>
+        <a href="${LINKEDIN_URL}" target="_blank" rel="noopener noreferrer">${linkedinLabel}</a>
+        <a href="tel:+995595951210">+995 595 95 12 10</a>
+      `;
+
+      updateMatrixHighlight();
+      updateInspector();
+    }
+
+    function renderPassionNote() {
+      const dict = CONTENT[currentLang];
+      const noteBox = document.getElementById("passionNoteBox");
+      if (selectedPassionIdx === null) {
+        noteBox.textContent = dict.passionDefaultNote;
+      } else {
+        noteBox.textContent = dict.passions[selectedPassionIdx].note;
+      }
+    }
+
+    function buildDotMatrix() {
+      const container = document.getElementById("dotMatrix");
+      const total = getTotalMonths();
+      const fragment = document.createDocumentFragment();
+
+      for (let i = 0; i < total; i++) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "life-dot";
+        btn.dataset.index = String(i);
+        btn.setAttribute("aria-label", getMonthDateLabel(i, currentLang));
+
+        btn.addEventListener("mouseenter", () => {
+          inspectedMonthIndex = i;
+          updateInspector();
+          highlightInspectedDot();
+        });
+
+        btn.addEventListener("click", () => {
+          inspectedMonthIndex = i;
+          updateInspector();
+          highlightInspectedDot();
+        });
+
+        fragment.appendChild(btn);
+      }
+
+      container.innerHTML = "";
+      container.appendChild(fragment);
+      updateMatrixHighlight();
+    }
+
+    function highlightInspectedDot() {
+      document.querySelectorAll(".life-dot").forEach((dot) => {
+        const idx = Number(dot.dataset.index);
+        const isTarget = inspectedMonthIndex !== null && idx === inspectedMonthIndex;
+        const isNeighbor =
+          inspectedMonthIndex !== null &&
+          idx !== inspectedMonthIndex &&
+          Math.abs(idx - inspectedMonthIndex) <= 2;
+
+        dot.classList.toggle("inspected", isTarget);
+        dot.classList.toggle("neighbor", isNeighbor);
+      });
+    }
+
+    function updateInspector() {
+      const dict = CONTENT[currentLang];
+      const tagEl = document.getElementById("inspectorTag");
+      const textEl = document.getElementById("inspectorText");
+
+      if (inspectedMonthIndex === null) {
+        tagEl.textContent = dict.inspectorDefaultTag;
+        textEl.textContent = dict.inspectorDefaultText;
+        return;
+      }
+
+      tagEl.textContent = getMonthDateLabel(inspectedMonthIndex, currentLang);
+      textEl.textContent = getMonthStoryNote(inspectedMonthIndex, currentLang);
+    }
+
+    function setActiveStep(stepId) {
+      activeStepId = stepId;
+
+      document.querySelectorAll(".story-card").forEach((card) => {
+        card.classList.toggle("is-active", card.getAttribute("data-step") === stepId);
+      });
+
+      document.querySelectorAll(".filter-pill").forEach((pill) => {
+        pill.classList.toggle("active", pill.dataset.filter === stepId);
+      });
+
+      const stepData =
+        CONTENT[currentLang].steps.find((s) => s.id === stepId) || CONTENT[currentLang].steps[0];
+
+      document.getElementById("vizStatNumber").textContent = stepData.statNumber;
+      document.getElementById("vizStatLabel").textContent = stepData.statLabel;
+
+      updateMatrixHighlight();
+    }
+
+    function updateMatrixHighlight() {
+      const stepData =
+        CONTENT[currentLang].steps.find((s) => s.id === activeStepId) || CONTENT[currentLang].steps[0];
+      document.getElementById("vizStatNumber").textContent = stepData.statNumber;
+      document.getElementById("vizStatLabel").textContent = stepData.statLabel;
+
+      document.querySelectorAll(".life-dot").forEach((dot) => {
+        const idx = Number(dot.dataset.index);
+        const cat = getMonthCategory(idx);
+
+        dot.classList.remove("active-roots", "active-growth", "active-now", "dimmed");
+
+        if (activeStepId === "all") {
+          dot.classList.add(`active-${cat}`);
+        } else if (activeStepId === cat) {
+          dot.classList.add(`active-${cat}`);
+        } else {
+          dot.classList.add(`active-${cat}`, "dimmed");
+        }
+      });
+    }
+
+    function setupFrameTilt() {
+      document.querySelectorAll(".editorial-frame").forEach((frame) => {
+        frame.addEventListener("mousemove", (e) => {
+          const rect = frame.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width;
+          const y = (e.clientY - rect.top) / rect.height;
+          const ry = (x - 0.5) * 10;
+          const rx = (0.5 - y) * 10;
+          frame.style.setProperty("--rx", `${rx.toFixed(2)}deg`);
+          frame.style.setProperty("--ry", `${ry.toFixed(2)}deg`);
+          frame.style.setProperty("--gx", `${(x * 100).toFixed(1)}%`);
+          frame.style.setProperty("--gy", `${(y * 100).toFixed(1)}%`);
+        });
+
+        frame.addEventListener("mouseleave", () => {
+          frame.style.setProperty("--rx", "0deg");
+          frame.style.setProperty("--ry", "0deg");
+        });
+      });
+    }
+
+    function setupPointerGlow() {
+      window.addEventListener(
+        "pointermove",
+        (e) => {
+          const mx = ((e.clientX / window.innerWidth) * 100).toFixed(1);
+          const my = ((e.clientY / window.innerHeight) * 100).toFixed(1);
+          document.documentElement.style.setProperty("--mouse-x", `${mx}%`);
+          document.documentElement.style.setProperty("--mouse-y", `${my}%`);
+        },
+        { passive: true }
+      );
+    }
+
+    function setupScrollEffects() {
+      const updateScrollProgress = () => {
+        const scrollTop = window.scrollY || window.pageYOffset;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? Math.min(Math.max(scrollTop / docHeight, 0), 1) : 0;
+        document.documentElement.style.setProperty("--scroll-p", progress.toFixed(4));
+      };
+
+      window.addEventListener("scroll", updateScrollProgress, { passive: true });
+      updateScrollProgress();
+
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+            }
+          });
+        },
+        { threshold: 0.08 }
+      );
+
+      document.querySelectorAll(".reveal-on-scroll").forEach((el) => revealObserver.observe(el));
+
+      const stepObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const stepId = entry.target.getAttribute("data-step");
+              if (stepId && stepId !== activeStepId) {
+                setActiveStep(stepId);
+              }
+            }
+          });
+        },
+        {
+          rootMargin: "-35% 0px -45% 0px",
+          threshold: 0.1
+        }
+      );
+
+      document.querySelectorAll(".story-card").forEach((card) => stepObserver.observe(card));
+    }
+
+    function setupLanguageSwitcher() {
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const nextLang = btn.getAttribute("data-lang");
+          if (nextLang === currentLang) return;
+
+          currentLang = nextLang;
+          document.querySelectorAll(".lang-btn").forEach((b) => {
+            b.classList.toggle("active", b.getAttribute("data-lang") === currentLang);
+          });
+
+          renderStaticTexts();
+          setupScrollEffects();
+        });
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderStaticTexts();
+      buildDotMatrix();
+      setupLanguageSwitcher();
+      setupScrollEffects();
+      setupFrameTilt();
+      setupPointerGlow();
+
+      document.getElementById("resetDotsBtn").addEventListener("click", () => {
+        inspectedMonthIndex = null;
+        selectedPassionIdx = null;
+        highlightInspectedDot();
+        setActiveStep("all");
+        renderPassionNote();
+        document.querySelectorAll(".passion-tag").forEach((b) => b.classList.remove("selected"));
+        updateInspector();
+      });
+    });
+  </script>
+</body>
+</html>
